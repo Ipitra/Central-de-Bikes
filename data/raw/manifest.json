@@ -1,0 +1,23 @@
+{
+  "dataset": "Seoul Bike Sharing Demand",
+  "source": "https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand",
+  "download": "https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip",
+  "citation": "Seoul Bike Sharing Demand [Dataset]. (2020). UCI Machine Learning Repository. https://doi.org/10.24432/C5F62R.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved": "2026-09-20",
+  "transformations": [
+    "Preserve original CSV bytes; read with latin1.",
+    "Rename columns to English snake_case and export UTF-8.",
+    "Parse actual source dates with %d/%m/%Y, not the summary prose's year-month-day.",
+    "Add is_operating from Functioning Day == Yes.",
+    "Aggregate every day's 24 hourly rows: mean temperature, sum rentals and operating-hour count.",
+    "Preserve all 8760 hours and all 365 days; no synthetic values or missing-value injection."
+  ],
+  "source_zip_sha256": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+  "files": {
+    "bike_days.csv": "38d118702e2694781c008a097bafe19e3251ea87aee80920f788fb7b33e883f2",
+    "bike_hours.csv": "09831aba6aa64ef7217f916be428e0a42537f1eefd6217474eb002b532dc84d5",
+    "SeoulBikeData.csv": "373339b71a8935d69e9af0abf26a70744632119862eeb3919efb389a7b749c60"
+  }
+}

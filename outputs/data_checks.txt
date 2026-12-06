@@ -1,0 +1,56 @@
+=== Data checks: Seoul bikes v1 (Neps file 111) ===
+
+bike_hours.csv: 8760 rows, 15 columns
+bike_days.csv: 365 rows, 5 columns
+
+[bike_hours] columns present: ['date', 'rental_count', 'hour', 'temperature_c', 'humidity_pct', 'wind_speed_m_s', 'visibility_10m', 'dew_point_c', 'solar_radiation_mj_m2', 'rainfall_mm', 'snowfall_cm', 'season', 'holiday', 'functioning', 'is_operating']
+[bike_hours] all expected columns present.
+[bike_days] columns present: ['date', 'mean_temperature_c', 'rental_count', 'recorded_hours', 'operating_hours']
+[bike_days] all expected columns present.
+
+[bike_hours] missing values per column:
+date                     0
+rental_count             0
+hour                     0
+temperature_c            0
+humidity_pct             0
+wind_speed_m_s           0
+visibility_10m           0
+dew_point_c              0
+solar_radiation_mj_m2    0
+rainfall_mm              0
+snowfall_cm              0
+season                   0
+holiday                  0
+functioning              0
+is_operating             0
+[bike_hours] total missing cells: 0
+[bike_days] missing values per column:
+date                  0
+mean_temperature_c    0
+rental_count          0
+recorded_hours        0
+operating_hours       0
+[bike_days] total missing cells: 0
+
+[bike_hours] key ['date', 'hour']: 0 duplicate row(s) on this key (expected 0). Unique key values: 8760 of 8760 rows.
+[bike_days] key ['date']: 0 duplicate row(s) on this key (expected 0). Unique key values: 365 of 365 rows.
+
+[bike_hours] rows with hour outside 0-23: 0
+[bike_hours] rows with negative rental_count: 0
+[bike_hours] unexpected season values: none
+[bike_hours] unexpected holiday values: none
+[bike_hours] unexpected functioning values: none
+[bike_hours] rows where is_operating disagrees with functioning: 0
+[bike_hours] date column parses as YYYY-MM-DD for all rows. Range: 2017-12-01 to 2018-11-30
+
+[bike_hours] non-operating hourly records: 295 of 8760
+[bike_days] days with 24 operating hours: 352
+[bike_days] days with 0 operating hours: 12
+[bike_days] days with partial operating hours (1-23): 1
+[bike_days] recorded_hours always 24? True
+
+[cross-check] days compared: 365 (expected 365)
+[cross-check] max |rental_count difference|: 0
+[cross-check] max |mean_temperature_c difference|: 0.0000000000
+[cross-check] bike_days.csv matches an independent rebuild from bike_hours.csv: YES
